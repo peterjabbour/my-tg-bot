@@ -19,6 +19,8 @@ def run_dummy_server():
 # دالة تحميل الصوت الاحترافية باستخدام yt-dlp
 def download_audio_ytdlp(url):
     print("Fetching audio via yt-dlp...")
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    cookies_path = os.path.join(base_dir, 'cookies.txt')
     # إعدادات مخصصة لتحميل الصوت الأصلي بأعلى جودة وتجنب الحظر
     ydl_opts = {
         'format': 'bestaudio/best',
