@@ -10,12 +10,14 @@ TOKEN = "8876964010:AAGrFaiTQDXWLYtFznn-RyQsoXUeGAROT1Q"
 
 def get_valid_youtube_video(url):
     try:
-        video = Yt(url)
+        # إضافة خيار تسجيل الدخول الآمن لمنع حظر السيرفرات
+        video = Yt(url, use_oauth=True, allow_oauth=True)
         print(f" found {video.title}")
         return video
-    except:
-        print("video not found ")
+    except Exception as e:
+        print(f"video not found due to: {e}")
         return None
+
 
 
 def download_as_audio(video):
