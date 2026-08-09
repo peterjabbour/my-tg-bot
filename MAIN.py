@@ -19,25 +19,41 @@ def run_dummy_server():
 # دالة تحميل الصوت الاحترافية باستخدام yt-dlp
 def download_audio_ytdlp(url):
     print("Fetching audio via yt-dlp...")
+    
     base_dir = os.path.dirname(os.path.abspath(__file__))
     cookies_path = os.path.join(base_dir, 'cookies.txt')
-    # إعدادات مخصصة لتحميل الصوت الأصلي بأعلى جودة وتجنب الحظر
+    
+    # الحل السحري: نكتب نص الكوكيز هنا برمجياً مع علامات الـ Tab الحقيقية (\t) لضمان نجاحها
+    cookie_content = (
+        "# Netscape HTTP Cookie File\n"
+        ".youtube.com\tTRUE\t/\tTRUE\t0\tLOGIN_INFO\tAFmmF2swRQIgCtcYnArNcDqJi3bkruQGxsEgxaYl2h55-p4pH7QvevcCIQC5oKtwL_QZvRL1JrFijtSA51Bjg8Su5GPE9MAqGDUAgw:QUQ3MjNmelZGTm1yeFhqWXZwQjFYTkE0cUwyU2dTWm15S25XX3VpdmcxOXVQOU5SS2hjRmJuREFGeHppZ253RGRlbDhJNnYtNWd0V3F3WlFMQW5EUUlRVUVOYUF4WURnclc0b1YwSG9wVDlzSXM0YV9xeVdRMVJQUUJ0S0lLUDRCakFtdXdKX0xoaVZISlNOaWNEOU5pZURoOXBWNHMzekVn\n"
+        ".youtube.com\tTRUE\t/\tTRUE\t0\t__Secure-3PAPISID\t9tcPdGgnii7OCD1y/A30VppVDA1_pQa888\n"
+    )
+    
+    # نقوم برمي النص داخل ملف cookies.txt تلقائياً قبل بدء التحميل
+    try:
+        with open(cookies_path, 'w', encoding='utf-8') as f:
+            f.write(cookie_content)
+    except Exception as e:
+        print(f"Error writing cookies file: {e}")
+
     ydl_opts = {
         'format': 'bestaudio/best',
-        'outtmpl': 'downloads/%(title)s.%(ext)s',  # حفظ الملف في مجلد مؤقت
+        'outtmpl': 'downloads/%(title)s.%(ext)s',
         'nocheckcertificate': True,
         'quiet': True,
-        'cookiefile': 'cookies.txt'
+        'cookiefile': cookies_path, # هنا سيقرأ الملف المولد برمجياً بدقة
     }
+    
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             info = ydl.extract_info(url, download=True)
             file_path = ydl.prepare_filename(info)
-            return file_path, info.get('title', 'Audio')
+            video_title = info.get('title', 'Audio')
+            return file_path, video_title
     except Exception as e:
         print(f"Error downloading via yt-dlp: {e}")
         return None, None
-
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
