@@ -2,6 +2,8 @@ from pytubefix import YouTube as Yt
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 import os
+import threading
+from http.server import SimpleHTTPRequestHandler, HTTPServer
 
 TOKEN = "8876964010:AAGrFaiTQDXWLYtFznn-RyQsoXUeGAROT1Q"
 
@@ -66,8 +68,15 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     else:
         await update.message.reply_text("عذراً، الرابط غير صحيح أو الفيديو غير متاح! ❌")
 
+def run_dummy_server():
+    # Render يمنح السيرفر رقم منفذ تلقائي في بيئته، إذا لم يجده نستخدم 8080 كافتراضي
+    port = int(os.environ.get("PORT", 8080))
+    server = HTTPServer(('0.0.0.0', port), SimpleHTTPRequestHandler)
+    print(f"Dummy web server started on port {port}")
+    server.serve_forever()
 
 def main():
+    threading.Thread(target=run_dummy_server, daemon=True).start()
     # بناء وتشغيل البوت باستخدام الـ Token
     app = Application.builder().token(TOKEN).read_timeout(60).write_timeout(60).build()
 
