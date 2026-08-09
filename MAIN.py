@@ -25,10 +25,7 @@ def download_audio_ytdlp(url):
         'outtmpl': 'downloads/%(title)s.%(ext)s',  # حفظ الملف في مجلد مؤقت
         'nocheckcertificate': True,
         'quiet': True,
-
-        'http_headers': {
-            'Cookie': 'LOGIN_INFO=AFmmF2swRQIgCtcYnArNcDqJi3bkruQGxsEgxaYl2h55-p4pH7QvevcCIQC5oKtwL_QZvRL1JrFijtSA51Bjg8Su5GPE9MAqGDUAgw:QUQ3MjNmelZGTm1yeFhqWXZwQjFYTkE0cUwyU2dTWm15S25XX3VpdmcxOXVQOU5SS2hjRmJuREFGeHppZ253RGRlbDhJNnYtNWd0V3F3WlFMQW5EUUlRVUVOYUF4WURnclc0b1YwSG9wVDlzSXM0YV9xeVdRMVJQUUJ0S0lLUDRCakFtdXdKX0xoaVZISlNOaWNEOU5pZURoOXBWNHMzekVn; __Secure-3PAPISID=9tcPdGgnii7OCD1y/A30VppVDA1_pQa888;'
-        }
+        'cookiefile': 'cookies.txt'
     }
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
